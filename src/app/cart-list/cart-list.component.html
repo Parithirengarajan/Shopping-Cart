@@ -1,0 +1,10 @@
+<h2>🛒 Cart List</h2>
+
+<div *ngIf="loading">Loading carts...</div>
+<div *ngIf="error"><small class="muted">{{ error }}</small></div>
+
+<div *ngFor="let cart of carts" class="cart-box">
+  <p><strong>Cart ID:</strong> {{ cart.id }}</p>
+  <p><strong>Total:</strong> {{ cart.total | currency }}</p>
+  <a [routerLink]="['/carts', cart.id]" class="view-btn">View Details</a>
+</div>

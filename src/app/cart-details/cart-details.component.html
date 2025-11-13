@@ -1,0 +1,19 @@
+<h2>🧾 Cart Details</h2>
+
+<div *ngIf="loading">Loading cart details...</div>
+<div *ngIf="error"><small class="muted">{{ error }}</small></div>
+
+<div *ngIf="cart">
+  <p><strong>Cart ID:</strong> {{ cart.id }}</p>
+  <p><strong>Total Products:</strong> {{ cart.totalProducts }}</p>
+  <hr>
+  <h3>Products</h3>
+  <div *ngFor="let product of cart.products" class="product-card">
+    <p><strong>Title:</strong> {{ product.title }}</p>
+    <p><strong>Price:</strong> {{ product.price | currency }}</p>
+    <p><strong>Discount %:</strong> {{ (product.discountPercentage / 100) | percent:'1.0-0' }}</p>
+    <p><strong>Amount after Discount:</strong>
+      {{ product.price | discount:product.discountPercentage | currency }}
+    </p>
+  </div>
+</div>
